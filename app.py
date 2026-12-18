@@ -4,6 +4,29 @@ import streamlit as st
 
 st.set_page_config(page_title="Churn Predictor", page_icon="📱")
 
+st.markdown("""
+<style>
+div.stButton > button {
+padding: 0.6rem 2rem;
+border-radius: 12px;
+border: none;
+background: linear-gradient(90deg, #B5651D, #D08A3C);
+color: white;
+font-weight: 600;
+font-size: 1.05rem;
+transition: transform 0.15s, box-shadow 0.15s;
+}
+div.stButton > button:hover {
+transform: translateY(-2px);
+box-shadow: 0 6px 20px rgba(181, 101, 29, 0.35);
+color: white;
+}
+div.stButton > button:active, div.stButton > button:focus {
+color: white;
+}
+</style>
+""", unsafe_allow_html=True)
+
 # Load the saved model (scaler + KNN in one Pipeline), trained in our notebook
 model = joblib.load("model.joblib")
 
