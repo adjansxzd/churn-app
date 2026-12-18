@@ -2,14 +2,26 @@ import joblib
 import pandas as pd
 import streamlit as st
 
+st.set_page_config(page_title="Churn Predictor", page_icon="📱")
+
 # Load the saved model (scaler + KNN in one Pipeline), trained in our notebook
 model = joblib.load("model.joblib")
+
+with st.sidebar:
+    st.header("About the model")
+    st.write("Model: K-Nearest Neighbours (k = 5)")
+    st.write("Test F1-score: 0.81")
+    st.write("Test recall: 0.80")
+    st.write("Limitation: the model can miss customers who leave without complaining.")
+    st.divider()
+    st.write("Team 3: Kulmuratova Albina, Alzhanov Adilzhan")
 
 st.title("Telecom Customer Churn Predictor")
 st.write(
     "This app predicts whether a customer of a telecom company is likely to leave (churn). "
     "It uses our K-Nearest Neighbours model trained on the Iranian Churn Dataset (UCI)."
 )
+st.divider()
 
 st.subheader("Customer details")
 col1, col2 = st.columns(2)
@@ -56,8 +68,10 @@ if st.button("Predict"):
     prediction = model.predict(X)[0]
     share_left = model.predict_proba(X)[0][1]  # share of the 5 most similar customers who left
 
+    st.divider()
     if prediction == 1:
         st.error("Prediction: this customer is LIKELY TO LEAVE")
     else:
         st.success("Prediction: this customer is LIKELY TO STAY")
+    st.metric("Churn probability", f"{round(share_left * 100)}%")
     st.write(f"{round(share_left * 5)} of the 5 most similar customers in our data left the company.")
